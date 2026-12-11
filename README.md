@@ -62,3 +62,4 @@ Mongoose schema validators (lengths, enums, email-or-phone regex) produce field-
 | 4 | Debugging (e.g. a failing test or CORS/proxy issue) | | | | |
 | 5 | Testing or refactoring (e.g. extracting error middleware) | | | | |
 "# doorstep" 
+<img width="1587" height="1047" alt="image" src="https://github.com/user-attachments/assets/cd045d19-9b6d-4a1d-9aaa-c6a9a44a647e" />
