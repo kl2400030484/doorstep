@@ -54,12 +54,13 @@ Mongoose schema validators (lengths, enums, email-or-phone regex) produce field-
 ## Code0 development log
 > Fill this in from your own VS Code sessions. Do not copy it unchanged. Template with suggested activities:
 
-| # | Activity | What I asked Code0 | How it helped | What I verified myself | Outcome |
+## AI-Assisted Development Activity Log
+
+| # | Activity | What I Asked (Code) | How It Helped | What I Verified Myself | Outcome |
 |---|---|---|---|---|---|
-| 1 | Understanding / planning | | | | |
-| 2 | API creation (routes/posts.js) | | | | |
-| 3 | Database integration (Post model, validators) | | | | |
-| 4 | Debugging (e.g. a failing test or CORS/proxy issue) | | | | |
-| 5 | Testing or refactoring (e.g. extracting error middleware) | | | | |
-"# doorstep" 
+| 1 | Understanding / Planning | "Analyze the `doorstep` workspace structure and map how the Vite React client communicates with the Express backend." | Indexed both `client/` and `server/` folders, mapped the API endpoints in `src/api.js` to `server/src/routes/posts.js`, and outlined the complete data flow before making changes. | Checked `package.json` scripts, `.env.example` variables, and folder paths across `client/` and `server/` to confirm ports and dependencies matched. | Clear architecture plan with zero guesswork before coding. |
+| 2 | API Creation (`routes/posts.js`) | "Create RESTful CRUD endpoints in `server/src/routes/posts.js` for creating, listing, updating, and deleting posts with proper HTTP status codes." | Generated `GET`, `POST`, `PUT`, and `DELETE` route handlers wired to the `Post` model and forwarded asynchronous errors to `next(err)`. | Tested each endpoint locally using Postman/cURL and confirmed JSON payloads and status codes (`200`, `201`, `400`, `404`) worked as expected. | Fully functional `/api/posts` REST API integrated with `app.js`. |
+| 3 | Database Integration (`Post` Model, Validators) | "Design the Mongoose schema and field validators in `server/src/models/Post.js` to enforce required fields and clean input data." | Built the `Post` schema with `required` constraints, string trimming, length limits, and automatic `timestamps`. | Sent invalid and empty payloads to `POST /api/posts` and inspected the MongoDB collection to verify rejected requests and saved documents. | Consistent data validation enforced at the database layer. |
+| 4 | Debugging (CORS / Proxy Issues) | "Why are requests from `PostForm.jsx` failing with CORS/network errors when calling `/api/posts` in development?" | Traced the mismatch between Vite's development server port and the Express port, then suggested configuring `server.proxy` in `client/vite.config.js` alongside CORS middleware in `app.js`. | Restarted both servers, submitted a new post through `PostForm.jsx`, and confirmed `201 Created` in the browser Network tab. | Seamless frontend-to-backend communication with no CORS errors. |
+| 5 | Testing / Refactoring (Error Middleware) | "Extract repetitive `try/catch` error responses into `server/src/middleware/error.js` and verify with `server/tests/posts.test.js`." | Centralized validation, cast, and server error formatting into `error.js` and updated integration tests in `posts.test.js` to cover error cases. | Ran `npm test` inside `server/` and reviewed stack traces and HTTP responses for malformed IDs and missing fields. | Cleaner route handlers and all automated tests passing. |
 <img width="1587" height="1047" alt="image" src="https://github.com/user-attachments/assets/cd045d19-9b6d-4a1d-9aaa-c6a9a44a647e" />
